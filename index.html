@@ -64,6 +64,21 @@
 .example-row .picked{display:grid;grid-template-columns:repeat(3,1fr);background:#ffd598;border:1.5px solid #985215;border-radius:8px;color:#422707}
 @media(min-width:1081px){.spread:has(.queue-example){grid-template-columns:minmax(356px,37fr) minmax(0,59fr);gap:clamp(32px,4vw,64px)}}
 @media(max-width:820px){.worked-step,.queue-example{font-size:14px;margin-top:10px}.queue-example{margin-bottom:10px;padding:10px 12px}.byline{margin:-5px 0 10px}}
+#explanation h4{margin:22px 0 6px;font-size:1.03em;line-height:1.5}
+.cut-demo{margin:16px 0 18px;background:#f6faed;border:1px solid #ceddc0;padding:15px 17px;border-radius:15px}
+.cut-caption{font-weight:600}
+.cut-line{display:flex;align-items:center;margin:18px auto;max-width:340px}
+.cut-line b{display:grid;place-items:center;width:36px;height:36px;border:1.5px solid #314b3b;background:#fffdf7;border-radius:50%;font-size:17px;transition:opacity .2s}
+.cut-line .gold{background:#ffcf55;border-color:#865000;box-shadow:0 0 0 4px #f6dda3}
+.cut-line i{height:2px;background:#405f4b;flex:1;transition:opacity .2s}
+.cut-demo[data-chosen="1"] .cut-line :nth-child(-n+2),.cut-demo[data-chosen="4"] .cut-line :nth-last-child(-n+2){opacity:.28;text-decoration:line-through}
+.cut-buttons{display:flex;justify-content:center;gap:10px}
+.cut-buttons .btn{min-height:44px}
+.cut-buttons .btn[aria-pressed=true]{background:#214c3a;color:#fff}
+.cut-result{margin-top:12px;font-size:.96em}
+.cut-cases{margin:12px 0;padding-left:1.3em}
+.cut-cases li+li{margin-top:8px}
+@media(max-width:420px){.cut-demo{padding:12px}.cut-line b{width:32px;height:32px}.cut-buttons .btn{padding:8px 10px}}
 </style></head>
 <body><div class="shell">
 <header class="row mast"><div class="brand"><svg aria-hidden="true" viewBox="0 0 54 43"><path fill="#ffbf37" stroke="#203632" stroke-width="2.5" d="M27 37C-5 42 -4 6 16 6Q21 6 25 8Q33 -3 46 7C59 20 47 39 34 37L21 42Z"/><g fill="#203632"><ellipse cx="20" cy="21" rx="3" ry="5"/><ellipse cx="34" cy="19" rx="3" ry="5"/></g></svg>想想看</div><nav class="nav" id="nav" aria-label="切换题目"></nav><span class="nums" id="count"></span></header>
@@ -109,7 +124,7 @@ const problems=[
 ['照片','pic','相册乱了',["桌上有一排照片，每张都不一样。把整排复制一份，按原顺序接在后面。", "从第一张起，留一张、扔一张，一直数到最后。把留下的照片依次排好，这就算一轮。下一轮复制的是刚留下的这一排。"],'只看最初的张数，怎么判断照片能否<em>回到最初的顺序</em>？如果回不去，反复做下去，最后还剩几种不同的照片？',['盯住原排和副本接缝的地方。到了副本第一张，该留还是该扔？','不同照片的种类少了一半以后，看看前半排和后半排是不是一模一样。'],['奇数张一定会复原。偶数张第一轮就丢掉了一半。把最初张数一直对半分，分到奇数为止，剩几就是几种。','奇数张时，前一份取奇数位，后一份正好补齐偶数位，所以每轮都只是重排。排列有限，迟早有两轮相同。两轮一起往回倒，前一轮回到开头时，后一轮就证明原序会重现。','偶数张时，两份都只取奇数位。此后同一小段会重复出现，只要这段还是偶数张，它就继续减半。到了奇数张，相邻两份互相补齐，种类就不再减少。'],nw+'#page=11','NWERC 2024 · E · Evolving Etymology','改用照片，增加逐轮对照和任意长度的追问。'],
 
 ['排队','sort','体育课排队',["体育课上，全班要从左到右按身高从矮到高排好。班里至少有三个人，个子都不一样高。", "每次，老师圈出挨在一起的几个人。圈内随便换位置，圈外的人原地不动。<strong>不能一次圈住全班。</strong>", "下次可以另选一段，也可以再选刚才动过的人。"],'什么样的队伍<em>最少要调整三次</em>才能排好？请找出对任意人数都适用的规律。',['最后一次调整时，至少有一头已经站对了。','如果两头都没站对，第一步能把谁送到该去的那头？'],['最左边是全班最高的同学，最右边是全班最矮的同学。这两个条件同时满足，就恰好需要三次调整。','最后一段总会漏掉至少一头。要想两次搞定，第一步就得把至少一头摆对。两头恰好反占时，任意一头想站对，都得把整队选进去。','三次确实够。先把最高的从左端换到中间，接着不动左端，把最高的送到最右，最后排好其余人。','其他情况，若最矮的不在最右，可以先不动右端，把最矮的送到左端。否则最高的不在最左，反过来做。余下部分一次就能排完。'],cf(1525,'B'),'Codeforces · 1525B · Permutation Sort'],
-['剪枝','branch','谁能剪到金点',["图里的点用线连成一棵树。从任意一点都能沿线走到其他点，途中没有环路。其中一个点是金色的。", "你和对手轮流剪，每次剪掉一个只连着一条线的点，连线也跟着消失。只剩一个点时也可以剪。谁剪到金点谁赢。"],'对手也会尽力赢。给你任意一棵树，标好金点后，怎么判断<em>该先剪还是后剪</em>，才能保证获胜？',['如果第一手就能剪金点，当然选先手。否则，怎么才会让对方下一手捡便宜？','只剩三个点，金点在正中间时，轮到谁，谁就输了。能不能一直安全地剪到这一步？'],['金点至多连一条线，先手马上能赢。否则，点数为偶数就选先手，奇数就选后手。','金点连三条线以上时，随便剪掉一个末端，金点也不会立刻露出来。它只连两条线且全树至少有四个点时，总有一边能找到一个不紧挨金点的末端。','所以双方都能避开送给对手的机会，直到只剩三个点，金点在中间。轮到谁剪，谁就输了。往前数，每多一个点胜负交换一次。'],cf(1363,'C'),'Codeforces · 1363C · Game On Leaves'],
+['剪枝','branch','谁能剪到金点',["图里的点用线连成一棵树。从任意一点都能沿线走到其他点，途中没有环路。其中一个点是金色的。", "你和对手轮流剪，每次剪掉一个只连着一条线的点，连线也跟着消失。只剩一个点时也可以剪。谁剪到金点谁赢。"],'对手也会尽力赢。给你任意一棵树，标好金点后，怎么判断<em>该先剪还是后剪</em>，才能保证获胜？',['如果第一手就能剪金点，当然选先手。否则，怎么才会让对方下一手捡便宜？','只剩三个点，金点在正中间时，轮到谁，谁就输了。能不能一直安全地剪到这一步？'],['金点只连着一条线，或者只剩它自己，选先手，直接剪金点。\n如果金点连着两条或更多的线，就数整棵树有几个点，金点也算。偶数选先手，奇数选后手。'],cf(1363,'C'),'Codeforces · 1363C · Game On Leaves'],
 ['炼金','brew','偏偏缺这一瓶',["配方里至少有两种材料。你要让每一种的库存都达到配方要求，多出来的可以留着。", "每次选一种材料炼出 1 份，代价是消耗其他每种材料各 1 份。要扣的材料里，只要有一种是空的，这一步就不能做。"],'给你任意一份库存和配方，怎么判断<em>有没有办法凑齐</em>？',['挑两种材料。无论你炼哪一种，这俩加起来的总量会变多吗？','给每种材料算一笔账，库存减去所需。最难补的是哪一对？'],[
 '一种都不缺，已经凑齐了。\n只缺一种时，看看其他材料各自多了多少。每一种多出来的份数都够补上缺口，就能凑齐，否则不行。\n缺两种或更多，一定凑不齐。',
 '假设配方要琥珀、薄荷、靛蓝各 3 份。你手里有 1 份琥珀、4 份薄荷、7 份靛蓝。',
@@ -336,7 +351,7 @@ let dep=arr(n,()=>0),pos=[],col=0;pa.forEach((p,i)=>{if(p>=0)dep[i]=dep[p]+1});
 function rec(i){let kids=arr(n).filter(j=>pa[j]===i);kids.forEach(rec);pos[i]=kids.length?(pos[kids[0]]+pos[kids[kids.length-1]])/2:col++}
 rec(0);let depth=Math.max(...dep);if(col===1)return arr(n,i=>[8+84*i/(n-1),i%2?76:24]);return arr(n,i=>[8+84*dep[i]/depth,10+80*pos[i]/Math.max(1,col-1)])
 }
-return {view(){
+return {opening:()=>treeExample(pa,g),view(){
 let s=live(),d=degrees(pa,s),end=!s.has(g),xy=layout();
 let edges=pa.map((p,i)=>p<0?'':'<line x1="'+xy[i][0]+'%" y1="'+xy[i][1]+'%" x2="'+xy[p][0]+'%" y2="'+xy[p][1]+'%" stroke="'+(s.has(i)&&s.has(p)?'#344d40':'#cdd8bb')+'" stroke-width="3" '+(!s.has(i)||!s.has(p)?'stroke-dasharray="4 6"':'')+'/>').join('');
 let nodes=xy.map(([x,y],i)=>s.has(i)?'<button data-do="node:'+i+'" style="left:'+x+'%;top:'+y+'%" class="node '+(d[i]<=1?'edge ':'')+(g===i?'flag':'')+'" aria-label="'+(i===g?'金点':'点')+(i+1)+(moving?'设为金点':d[i]<=1?'可剪':'')+'" '+((!moving&&d[i]>1)||end?'disabled':'')+'>'+(i+1)+'</button>':'').join('');
@@ -381,6 +396,62 @@ function refreshRule(){
   const seen=notes[id].submitted;
   $('entry-rule').innerHTML=btn('rule',ic(seen?'book':'next')+(seen?'回看我的结论':'提交我的结论'),'primary rsubmit')
 }
+// Longest path from the gold point in the opening tree, ignoring moves already tried.
+function openingPath(parents,gold){
+  const edges=parents.map(()=>[]);
+  parents.forEach((p,v)=>{if(p>=0){edges[p].push(v);edges[v].push(p)}});
+  const paths=[[gold]];
+  for(const path of paths){
+    for(const v of edges[path.at(-1)])if(v!==path.at(-2))paths.push([...path,v]);
+  }
+  return {degree:edges[gold].length,path:paths.at(-1).map(v=>v+1)};
+}
+function treeExample(parents,gold){
+  const n=parents.length,{degree,path}=openingPath(parents,gold);
+  const intro='这局开头共有 '+n+' 个点，金点是 '+(gold+1)+' 号。';
+  if(degree<=1)return intro+'它只连着一条线。选先手，直接剪掉它就赢了。';
+  if(n===3)return intro+'它在正中间。让对手先剪，他一动，你就能剪金点。';
+  if(n%2)return intro+'它连着 '+degree+' 条线。让对手先剪。他若没把金点送给你，你接手的就剩 '+(n-1)+' 个点了。';
+  return intro+'选先手。从金点出发，沿着 '+path.join(' → ')+' 就能走到一个最远的点。先剪 '+path.at(-1)+' 号，留 '+(n-1)+' 个点给对手。';
+}
+function treeExplanation(){
+  return `<p>先看只剩三个点的时候。如果金点还不能剪，它就只能在正中间。轮到你，你只能剪掉一头。金点马上就只连着一条线，对手下一手就赢了。</p>
+  <p><strong>所以你要把这三个点留给对手。</strong>多加一个点试试，同一棵树，第一剪选哪头，结果完全不同。</p>
+  <section class="cut-demo" aria-label="四个点的例子">
+    <div class="cut-caption">你先剪，3 号是金点。</div>
+    <div class="cut-line" aria-hidden="true"><b>1</b><i></i><b>2</b><i></i><b class="gold">3</b><i></i><b>4</b></div>
+    <div class="cut-buttons">
+      <button class="btn" data-cut="1" aria-pressed="false">先剪 1 号</button>
+      <button class="btn" data-cut="4" aria-pressed="false">先剪 4 号</button>
+    </div>
+    <div class="cut-result" aria-live="polite"></div>
+  </section>
+  <h4>树再大，怎么保证不会先把金点送出去？</h4>
+  <p>只要还剩至少四个点，金点又不能直接剪，就<strong>剪离金点最远的一个点</strong>。这里的远近按沿途经过几条线算。一样远的，任选一个。</p>
+  <p>从金点出发，沿线走，不走回头路。走得最远的那个点一定能剪。要是它还连着别的点，就能再往前走一步，因为树上没有环。</p>
+  <ul class="cut-cases">
+    <li><strong>最远要走两步或更多。</strong>你剪的点和金点不直接相连，金点的连线一条也没少。</li>
+    <li><strong>最远只要走一步。</strong>所有点都直接连着金点。还剩至少四个点，金点就至少连着三条线。剪掉一条，还剩至少两条。</li>
+  </ul>
+  <p>两种情况下，对手下一手都剪不到金点。</p>
+  <h4>为什么只看点数的奇偶就够了？</h4>
+  <p>假如还剩 6 个点，你先剪，留下 5 个。对手剪完剩 4 个，你再剪一次，就把最难办的 3 个点留给了他。</p>
+  <p>这期间，对手要是哪一步让金点只剩一条线，你就直接剪掉它，提前赢。否则，每人每次只剪一个点，<strong>轮到你时总剩偶数个，轮到他时总剩奇数个</strong>。树长什么样，都改变不了这个顺序。</p>
+  <p>所以开局有偶数个点，你就先剪。有奇数个点，就让对手先剪，把偶数个点留给你。</p>
+  <h4>用你这棵树试试</h4><p>${treeGame.opening()}</p>`;
+}
+function compareCuts(side){
+  const demo=$('explanation').querySelector('.cut-demo');
+  demo.dataset.chosen=side;
+  demo.querySelectorAll('[data-cut]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cut===side)));
+  demo.querySelector('.cut-result').textContent=side==='1'
+    ?'剩下 2、3、4 号。对手只能剪 2 号或 4 号。不管他剪哪个，下一手你都能剪掉 3 号。你赢。'
+    :'剩下 1、2、3 号。3 号只连着 2 号了，对手马上就能剪掉 3 号。你输。';
+}
+$('explanation').addEventListener('click',event=>{
+  const b=event.target.closest('button[data-cut]');
+  if(b)compareCuts(b.dataset.cut);
+});
 function openRule(view=notes[id].submitted){
   stop();render();
   const p=problems[id],n=notes[id];
@@ -393,7 +464,8 @@ function openRule(view=notes[id].submitted){
   $('mine').hidden=!n.text.trim();
   $('submitted').textContent=view?n.text.trim():'';
   $('solution').textContent=view?p[6][0]:'';
-  $('explanation').innerHTML=view?txt(p[6].slice(1)):'';
+  $('explanation').innerHTML=view?(p[1]==='branch'?treeExplanation():txt(p[6].slice(1))):'';
+  if(view&&p[1]==='branch')compareCuts('1');
   $('edit').textContent=n.text.trim()?'修改我的结论':'写下我的结论';
   $('continue').textContent=id===6?'回到第一题':'下一题';
   if(!dialog.open)dialog.showModal();
